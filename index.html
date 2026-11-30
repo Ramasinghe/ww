@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakura Sesame - Global Web App</title>
+    <!-- Importing a clean, modern font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Importing Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES (The "Moderate & Colourful" Palette) --- */
+        :root {
+            --bg-color: #FDFBF7;
+            --text-dark: #4A3B2A; /* Sesame Brown */
+            --text-light: #7A6B5A;
+            --white: #FFFFFF;
+            
+            --mint-bg: #D1FAE5;
+            --mint-text: #065F46;
+            --mint-border: #A7F3D0;
+            
+            --gold-bg: #FEF3C7;
+            --gold-text: #92400E;
+            --gold-border: #FDE68A;
+            
+            --teal-bg: #CCFBF1;
+            --teal-text: #115E59;
+            --teal-border: #99F6E4;
+
+            --shadow: 0 10px 30px rgba(74, 59, 42, 0.08);
+            --radius: 20px;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-dark); line-height: 1.6; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn { padding: 12px 24px; border-radius: 12px; border: none; cursor: pointer; font-weight: 600; transition: all 0.3s ease; font-size: 1rem; }
+        .btn-primary { background-color: var(--text-dark); color: var(--white); }
+        .btn-primary:hover { background-color: #3A2E20; transform: translateY(-2px); }
+
+        /* --- NAVBAR --- */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: #065F46; }
+        .login-btn { background: var(--text-dark); color: white; padding: 10px 20px; border-radius: 10px; text-decoration: none; }
+
+        /* --- HERO SECTION --- */
+        .hero { background: var(--white); padding: 60px 40px; border-radius: var(--radius); box-shadow: var(--shadow); margin: 20px 0 40px 0; display: flex; align-items: center; gap: 30px; }
+        .hero-icon { background: #065F46; color: white; width: 70px; height: 70px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+        .hero-content h1 { font-size: 3rem; margin-bottom: 15px; color: var(--text-dark); }
+        .hero-content p { font-size: 1.1rem; color: var(--text-light); max-width: 700px; }
+        .tag { display: inline-block; background: var(--mint-bg); color: var(--mint-text); padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 15px; letter-spacing: 1px; }
+
+        /* --- CONTACT CARDS (From your image) --- */
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .card { padding: 35px; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 20px; }
+        .card h3 { font-size: 1.4rem; margin-bottom: 8px; }
+        .card p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 20px; }
+        .card-link { text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: gap 0.3s; }
+        .card-link:hover { gap: 12px; }
+
+        .card-whatsapp { background: var(--mint-bg); border: 1px solid var(--mint-border); }
+        .card-whatsapp .card-icon { background: var(--white); color: #065F46; }
+        .card-whatsapp .card-link { color: var(--mint-text); }
+
+        .card-email { background: var(--gold-bg); border: 1px solid var(--gold-border); }
+        .card-email .card-icon { background: var(--white); color: #92400E; }
+        .card-email .card-link { color: var(--gold-text); }
+
+        .card-visit { background: var(--teal-bg); border: 1px solid var(--teal-border); }
+        .card-visit .card-icon { background: var(--white); color: #115E59; }
+        .card-visit .card-link { color: var(--teal-text); }
+
+        /* --- APP SECTIONS (Modules) --- */
+        .module-section { margin-bottom: 60px; }
+        .section-header { margin-bottom: 30px; }
+        .section-header h2 { font-size: 2.2rem; margin-bottom: 10px; }
+        .section-header p { color: var(--text-light); }
+
+        /* Module A: Appointments */
+        .appointment-container { display: grid; grid-template-columns: 2fr 1fr; gap: 25px; }
+        .calendar-box, .time-box { background: var(--white); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); }
+        .time-box { background: var(--gold-bg); border: 1px solid var(--gold-border); }
+        
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; text-align: center; }
+        .day-name { font-weight: 600; color: var(--text-light); font-size: 0.9rem; margin-bottom: 10px; }
+        .day { padding: 12px 0; border-radius: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+        .day.available { background: var(--mint-bg); color: var(--mint-text); }
+        .day.available:hover { background: #A7F3D0; }
+        .day.selected { background: var(--text-dark); color: white; }
+        .day.disabled { color: #D1D5DB; cursor: not-allowed; }
+
+        .time-slots { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+        .time-slot { padding: 12px; border-radius: 12px; border: 1px solid var(--mint-border); background: var(--white); color: var(--mint-text); cursor: pointer; text-align: center; transition: all 0.2s; font-weight: 500; }
+        .time-slot:hover { background: var(--mint-bg); }
+        .time-slot.selected { background: var(--text-dark); color: white; border-color: var(--text-dark); }
+        .tz-badge { background: var(--teal-bg); color: var(--teal-text); padding: 8px 16px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-bottom: 15px; }
+
+        /* Module B: Cheat Feature */
+        .cheat-box { background: var(--white); padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow); border: 2px dashed var(--gold-border); }
+        .cheat-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; }
+        .input-group input, .input-group select { width: 100%; padding: 12px 16px; border: 1px solid #E5E7EB; border-radius: 12px; font-size: 1rem; outline: none; transition: border 0.3s; }
+        .input-group input:focus { border-color: var(--text-dark); }
+        .cheat-output { background: var(--bg-color); padding: 20px; border-radius: 12px; margin-top: 20px; border-left: 5px solid var(--text-dark); display: none; }
+
+        /* Module C: Survey */
+        .survey-box { background: var(--white); padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 700px; margin: 0 auto; }
+        .progress-bar { height: 8px; background: #E5E7EB; border-radius: 4px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--mint-text); width: 33%; transition: width 0.4s ease; }
+        .survey-step { display: none; }
+        .survey-step.active { display: block; }
+        .survey-options { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .survey-option { padding: 20px; border: 2px solid #E5E7EB; border-radius: 16px; cursor: pointer; text-align: center; transition: all 0.3s; font-weight: 500; }
+        .survey-option:hover { border-color: var(--mint-text); background: var(--mint-bg); }
+        .survey-option.selected { border-color: var(--text-dark); background: var(--text-dark); color: white; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding: 40px 20px; }
+            .appointment-container { grid-template-columns: 1fr; }
+            .cheat-inputs, .survey-options { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- NAVBAR -->
+        <nav>
+            <div class="logo">🌸 Sakura Sesame</div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <a href="#" class="login-btn">Login</a>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <header class="hero">
+            <div class="hero-icon"><i class="fa-solid fa-leaf"></i></div>
+            <div class="hero-content">
+                <span class="tag">CONTACT US</span>
+                <h1>Let's Start a Conversation</h1>
+                <p>Reach out for product inquiries, partnerships, bulk orders, or export requests. We're here to help bring premium Sri Lankan quality to your table.</p>
+            </div>
+        </header>
+
+        <!-- CONTACT CARDS -->
+        <section class="cards-grid">
+            <div class="card card-whatsapp">
+                <div class="card-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                <h3>WhatsApp</h3>
+                <p>Message us for quick inquiries</p>
+                <p style="font-weight: 600; color: var(--text-dark); margin-bottom: 15px;">0763291773</p>
+                <a href="#" class="card-link">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card card-email">
+                <div class="card-icon"><i class="fa-regular fa-envelope"></i></div>
+                <h3>Email</h3>
+                <p>Send us an email anytime</p>
+                <p style="font-weight: 600; color: var(--text-dark); margin-bottom: 15px;">sakurasesamem@gmail.com</p>
+                <a href="#" class="card-link">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card card-visit">
+                <div class="card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <h3>Visit Us</h3>
+                <p>Our office location</p>
+                <p style="font-weight: 600; color: var(--text-dark); margin-bottom: 15px;">Pitakanda, Bulutota, Embilipitiya, Sri Lanka</p>
+                <a href="#" class="card-link">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- MODULE A: APPOINTMENTS -->
+        <section class="module-section">
+            <div class="section-header">
+                <span class="tag" style="background: var(--gold-bg); color: var(--gold-text);">MODULE A</span>
+                <h2>Book a Global Appointment</h2>
+                <p>Select a date and time. We automatically adjust to your local time zone.</p>
+            </div>
+            <div class="appointment-container">
+                <div class="calendar-box">
+                    <div class="calendar-header">
+                        <h3 id="currentMonth">November 2026</h3>
+                        <div>
+                            <button class="btn" style="background: #f3f4f6; padding: 8px 15px;"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="btn" style="background: #f3f4f6; padding: 8px 15px;"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="day-name">Sun</div><div class="day-name">Mon</div><div class="day-name">Tue</div><div class="day-name">Wed</div><div class="day-name">Thu</div><div class="day-name">Fri</div><div class="day-name">Sat</div>
+                        <!-- Days generated by JS -->
+                        <div class="day disabled">29</div><div class="day disabled">30</div>
+                        <div class="day available" onclick="selectDay(this)">1</div><div class="day available" onclick="selectDay(this)">2</div><div class="day available" onclick="selectDay(this)">3</div><div class="day disabled">4</div><div class="day disabled">5</div>
+                        <div class="day available" onclick="selectDay(this)">6</div><div class="day available" onclick="selectDay(this)">7</div><div class="day available" onclick="selectDay(this)">8</div><div class="day available" onclick="selectDay(this)">9</div><div class="day available" onclick="selectDay(this)">10</div><div class="day disabled">11</div><div class="day disabled">12</div>
+                        <div class="day available" onclick="selectDay(this)">13</div><div class="day available" onclick="selectDay(this)">14</div><div class="day available" onclick="selectDay(this)">15</div><div class="day available" onclick="selectDay(this)">16</div><div class="day available" onclick="selectDay(this)">17</div><div class="day disabled">18</div><div class="day disabled">19</div>
+                        <div class="day available" onclick="selectDay(this)">20</div><div class="day available" onclick="selectDay(this)">21</div><div class="day available" onclick="selectDay(this)">22</div><div class="day available" onclick="selectDay(this)">23</div><div class="day available" onclick="selectDay(this)">24</div><div class="day disabled">25</div><div class="day disabled">26</div>
+                        <div class="day available" onclick="selectDay(this)">27</div><div class="day available" onclick="selectDay(this)">28</div><div class="day available" onclick="selectDay(this)">29</div><div class="day available" onclick="selectDay(this)">30</div>
+                    </div>
+                </div>
+                <div class="time-box">
+                    <div class="tz-badge"><i class="fa-solid fa-globe"></i> <span id="userTimezone">Detecting...</span></div>
+                    <h3 style="margin-bottom: 10px;">Available Times</h3>
+                    <div class="time-slots">
+                        <div class="time-slot" onclick="selectTime(this)">09:00 AM</div>
+                        <div class="time-slot" onclick="selectTime(this)">10:30 AM</div>
+                        <div class="time-slot" onclick="selectTime(this)">01:00 PM</div>
+                        <div class="time-slot" onclick="selectTime(this)">02:30 PM</div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 25px;" onclick="alert('Appointment Request Sent! We will email you a confirmation.')">Confirm Booking 🌍</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE B: CHEAT FEATURE -->
+        <section class="module-section">
+            <div class="section-header">
+                <span class="tag" style="background: var(--teal-bg); color: var(--teal-text);">MODULE B (NEW FEATURE)</span>
+                <h2>Export "Cheat Sheet" Generator</h2>
+                <p>Quickly generate a summary cheat sheet for your bulk order requirements.</p>
+            </div>
+            <div class="cheat-box">
+                <div class="cheat-inputs">
+                    <div class="input-group">
+                        <label>Product Type</label>
+                        <select id="cheatProduct">
+                            <option>White Sesame Seeds</option>
+                            <option>Black Sesame Seeds</option>
+                            <option>Sesame Oil</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Target Quantity (Tons)</label>
+                        <input type="number" id="cheatQty" placeholder="e.g. 10">
+                    </div>
+                    <div class="input-group">
+                        <label>Destination Country</label>
+                        <input type="text" id="cheatCountry" placeholder="e.g. Japan">
+                    </div>
+                    <div class="input-group">
+                        <label>Incoterms</label>
+                        <select id="cheatTerms">
+                            <option>FOB (Free on Board)</option>
+                            <option>CIF (Cost, Insurance, Freight)</option>
+                            <option>EXW (Ex Works)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="generateCheat()">Generate Cheat Sheet <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                
+                <div class="cheat-output" id="cheatOutput">
+                    <h4 style="margin-bottom: 10px;">📋 Your Quick Export Summary:</h4>
+                    <p id="cheatText"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE C: INQUIRY SURVEY -->
+        <section class="module-section">
+            <div class="section-header" style="text-align: center;">
+                <span class="tag" style="background: var(--mint-bg); color: var(--mint-text);">MODULE C</span>
+                <h2>Customer Inquiry Survey</h2>
+                <p>Tell us what you need so we can serve you better.</p>
+            </div>
+            <div class="survey-box">
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                
+                <!-- Step 1 -->
+                <div class="survey-step active" id="step1">
+                    <h3>What is the nature of your inquiry?</h3>
+                    <div class="survey-options">
+                        <div class="survey-option" onclick="selectOption(this, 1)">📦 Bulk Order</div>
+                        <div class="survey-option" onclick="selectOption(this, 1)">🤝 Partnership</div>
+                        <div class="survey-option" onclick="selectOption(this, 1)">❓ Product Info</div>
+                        <div class="survey-option" onclick="selectOption(this, 1)">🚢 Export Request</div>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 20px; width: 100%;" onclick="nextStep(2)">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="survey-step" id="step2">
+                    <h3>What is your estimated timeline?</h3>
+                    <div class="survey-options">
+                        <div class="survey-option" onclick="selectOption(this, 2)">⚡ Immediate (This week)</div>
+                        <div class="survey-option" onclick="selectOption(this, 2)">📅 Within a Month</div>
+                        <div class="survey-option" onclick="selectOption(this, 2)">🗓️ 1-3 Months</div>
+                        <div class="survey-option" onclick="selectOption(this, 2)">🔭 Just Exploring</div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button class="btn" style="background: #f3f4f6; flex: 1;" onclick="nextStep(1)">Back</button>
+                        <button class="btn btn-primary" style="flex: 1;" onclick="nextStep(3)">Submit Inquiry <i class="fa-solid fa-check"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 3 (Success) -->
+                <div class="survey-step" id="step3" style="text-align: center; padding: 40px 0;">
+                    <div style="font-size: 4rem; color: var(--mint-text); margin-bottom: 20px;"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3>Thank You!</h3>
+                    <p style="color: var(--text-light); margin-top: 10px;">Your inquiry has been received. Our global team will contact you within 24 hours.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer style="text-align: center; padding: 40px 0; color: var(--text-light); font-size: 0.9rem;">
+            <p>&copy; 2026 Sakura Sesame. Connecting Sri Lankan quality to the world. 🌍</p>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Time Zone Detection
+        const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        document.getElementById('userTimezone').innerText = userTimeZone;
+
+        // 2. Calendar Selection Logic
+        function selectDay(element) {
+            document.querySelectorAll('.day').forEach(d => d.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // 3. Time Slot Selection Logic
+        function selectTime(element) {
+            document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // 4. Cheat Sheet Generator Logic
+        function generateCheat() {
+            const product = document.getElementById('cheatProduct').value;
+            const qty = document.getElementById('cheatQty').value;
+            const country = document.getElementById('cheatCountry').value;
+            const terms = document.getElementById('cheatTerms').value;
+
+            if(!qty || !country) {
+                alert("Please fill in Quantity and Country!");
+                return;
+            }
+
+            const outputText = `Client is requesting <b>${qty} Tons</b> of <b>${product}</b> for export to <b>${country}</b> under <b>${terms}</b> terms. Action: Prepare proforma invoice and check freight rates.`;
+            
+            document.getElementById('cheatText').innerHTML = outputText;
+            document.getElementById('cheatOutput').style.display = 'block';
+        }
+
+        // 5. Survey Multi-step Logic
+        let currentStep = 1;
+        function selectOption(element, step) {
+            const siblings = element.parentElement.children;
+            for(let sib of siblings) sib.classList.remove('selected');
+            element.classList.add('selected');
+        }
+
+        function nextStep(step) {
+            document.querySelectorAll('.survey-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            
+            const progress = document.getElementById('progressFill');
+            if(step === 1) progress.style.width = '33%';
+            if(step === 2) progress.style.width = '66%';
+            if(step === 3) progress.style.width = '100%';
+            
+            currentStep = step;
+        }
+    </script>
+</body>
+</html>
